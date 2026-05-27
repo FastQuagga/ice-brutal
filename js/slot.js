@@ -5,8 +5,8 @@ const SYMBOLS = ["bullets", "ice", "gem", "shield", "fire", "medkit"];
 const ROW_HEIGHT = 52;
 const VISIBLE_ROWS = 3;
 const FILLER_ROWS = 14;
-const SPIN_COST = 25;
-const REGEN_PER_TICK = 1;
+const SPIN_COST = 10;
+const REGEN_PER_TICK = 5;
 
 const els = {};
 let isSpinning = false;
