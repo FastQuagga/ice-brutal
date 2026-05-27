@@ -559,13 +559,13 @@
 }
 
 .reels {
-  left: 149px;
-  top: 79px;
-  width: 368px;
-  height: 88px;
+  left: 156px;
+  top: 61px;
+  width: 332px;
+  height: 128px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  gap: 22px;
   padding: 0;
   border: 0;
   border-radius: 8px;
@@ -581,20 +581,20 @@
 
 .reel {
   position: relative;
-  height: 88px;
+  height: 128px;
   padding: 0;
   border: 0;
-  border-radius: 12px;
+  border-radius: 14px;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.78), transparent 42%),
-    radial-gradient(ellipse at 50% 100%, rgba(0, 0, 0, 0.32), transparent 44%),
-    linear-gradient(90deg, #b3b9bc 0%, #eef1ef 18%, #dadcd8 50%, #f6f4ee 78%, #a4a9ab 100%);
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.82), transparent 44%),
+    radial-gradient(ellipse at 50% 100%, rgba(0, 0, 0, 0.32), transparent 46%),
+    linear-gradient(90deg, #aab0b3 0%, #eef1ef 20%, #d8dad6 50%, #f6f4ee 80%, #a0a6a8 100%);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.42),
-    inset 0 0 0 2px rgba(133, 89, 31, 0.45),
-    inset 6px 0 10px rgba(0, 0, 0, 0.22),
-    inset -6px 0 10px rgba(0, 0, 0, 0.22);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+    inset 0 0 0 2px rgba(133, 89, 31, 0.5),
+    inset 8px 0 14px rgba(0, 0, 0, 0.22),
+    inset -8px 0 14px rgba(0, 0, 0, 0.22);
 }
 
 .reel::before {
@@ -617,35 +617,35 @@
 .reel::after {
   content: "";
   position: absolute;
-  left: 2px;
-  right: 2px;
+  left: 3px;
+  right: 3px;
   top: 50%;
-  height: 46px;
+  height: 64px;
   z-index: 5;
-  border-top: 1px solid rgba(240, 196, 106, 0.55);
-  border-bottom: 1px solid rgba(240, 196, 106, 0.55);
+  border-top: 1px solid rgba(240, 196, 106, 0.62);
+  border-bottom: 1px solid rgba(240, 196, 106, 0.62);
   background: linear-gradient(
     180deg,
     transparent 0%,
-    rgba(126, 216, 255, 0.08) 50%,
+    rgba(126, 216, 255, 0.1) 50%,
     transparent 100%
   );
   box-shadow:
-    inset 0 0 14px rgba(126, 216, 255, 0.22),
-    0 0 10px rgba(240, 196, 106, 0.18);
+    inset 0 0 18px rgba(126, 216, 255, 0.22),
+    0 0 12px rgba(240, 196, 106, 0.22);
   transform: translateY(-50%);
   pointer-events: none;
 }
 
 .reel-symbol {
-  width: 44px;
-  height: 44px;
+  width: 64px;
+  height: 64px;
   margin: 0 auto;
   border-radius: 0;
   background: var(--symbol-asset) center / contain no-repeat;
   filter:
-    drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5))
-    drop-shadow(0 0 6px rgba(126, 216, 255, 0.25));
+    drop-shadow(0 3px 3px rgba(0, 0, 0, 0.55))
+    drop-shadow(0 0 8px rgba(126, 216, 255, 0.28));
   transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 220ms ease, opacity 220ms ease;
 }
 
@@ -737,7 +737,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  transform: translateY(-22px);
+  transform: translateY(-32px);
   will-change: transform;
 }
 
@@ -760,29 +760,29 @@
 
 @keyframes reel-spin {
   from {
-    transform: translateY(-22px);
+    transform: translateY(-32px);
   }
 
   to {
-    transform: translateY(-66px);
+    transform: translateY(-96px);
   }
 }
 
 .reels.is-result .reel-strip {
-  animation: reel-settle 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: reel-settle 460ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 @keyframes reel-settle {
   0% {
-    transform: translateY(-30px);
+    transform: translateY(-44px);
   }
 
   60% {
-    transform: translateY(-18px);
+    transform: translateY(-24px);
   }
 
   100% {
-    transform: translateY(-22px);
+    transform: translateY(-32px);
   }
 }
 
