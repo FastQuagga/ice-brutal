@@ -22,18 +22,24 @@ function symbolEl(name) {
   return span;
 }
 
-function buildStrip(reel, finalSymbols) {
+function buildSpinStrip(reel) {
   reel.innerHTML = "";
   const strip = document.createElement("div");
   strip.className = "reel-strip";
-
-  for (let i = 0; i < FILLER_ROWS; i++) {
+  for (let i = 0; i < FILLER_ROWS + 3; i++) {
     strip.appendChild(symbolEl(randomSymbol()));
   }
-  for (const s of finalSymbols) {
-    strip.appendChild(symbolEl(s));
-  }
+  reel.appendChild(strip);
+  return strip;
+}
 
+function buildFinalStrip(reel, centerSymbol) {
+  reel.innerHTML = "";
+  const strip = document.createElement("div");
+  strip.className = "reel-strip is-snapped";
+  strip.appendChild(symbolEl(randomSymbol()));
+  strip.appendChild(symbolEl(centerSymbol));
+  strip.appendChild(symbolEl(randomSymbol()));
   reel.appendChild(strip);
   return strip;
 }
@@ -44,7 +50,13 @@ function wrapInitialSymbols() {
     reel.innerHTML = "";
     const strip = document.createElement("div");
     strip.className = "reel-strip";
-    symbols.forEach((s) => strip.appendChild(s));
+    if (symbols.length >= 3) {
+      strip.appendChild(symbols[0]);
+      strip.appendChild(symbols[1]);
+      strip.appendChild(symbols[2]);
+    } else {
+      symbols.forEach((s) => strip.appendChild(s));
+    }
     reel.appendChild(strip);
   }
 }
@@ -93,34 +105,21 @@ function spin() {
   const result = pickResultRow();
 
   els.reelsContainer.classList.remove("is-result");
-  for (let i = 0; i < els.reels.length; i++) {
-    const reel = els.reels[i];
-    buildStrip(reel, [randomSymbol(), randomSymbol(), result[i]]);
-  }
+  for (const reel of els.reels) buildSpinStrip(reel);
 
   els.reelsContainer.classList.add("is-spinning");
 
-  const baseDuration = 350 / state.speed;
-  const reelStops = [baseDuration, baseDuration + 100 / state.speed, baseDuration + 200 / state.speed];
+  const baseDuration = 400 / state.speed;
+  const reelStops = [baseDuration, baseDuration + 140 / state.speed, baseDuration + 280 / state.speed];
 
   reelStops.forEach((delay, i) => {
     setTimeout(() => {
-      const reel = els.reels[i];
-      const strip = reel.querySelector(".reel-strip");
-      strip.style.animation = "none";
-
-      reel.innerHTML = "";
-      const finalStrip = document.createElement("div");
-      finalStrip.className = "reel-strip";
-      [randomSymbol(), randomSymbol(), result[i]].forEach((s) =>
-        finalStrip.appendChild(symbolEl(s))
-      );
-      reel.appendChild(finalStrip);
+      buildFinalStrip(els.reels[i], result[i]);
 
       if (i === reelStops.length - 1) {
         els.reelsContainer.classList.remove("is-spinning");
         els.reelsContainer.classList.add("is-result");
-        setTimeout(() => els.reelsContainer.classList.remove("is-result"), 420);
+        setTimeout(() => els.reelsContainer.classList.remove("is-result"), 700);
         isSpinning = false;
 
         emit("slot:result", { symbols: result });
