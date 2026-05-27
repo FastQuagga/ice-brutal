@@ -2,6 +2,7 @@ export const state = {
   paused: false,
   auto: false,
   speed: 1,
+  gameOver: false,
 
   timerSeconds: 84,
 

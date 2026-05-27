@@ -51,6 +51,7 @@ function startTicker() {
 }
 
 function togglePause() {
+  if (state.gameOver) return;
   state.paused = !state.paused;
   buttons.pause.classList.toggle("is-active", state.paused);
   els.timer.classList.toggle("is-paused", state.paused);
@@ -58,12 +59,14 @@ function togglePause() {
 }
 
 function toggleAuto() {
+  if (state.gameOver) return;
   state.auto = !state.auto;
   buttons.auto.classList.toggle("is-active", state.auto);
   emit("hud:auto", { auto: state.auto });
 }
 
 function cycleSpeed() {
+  if (state.gameOver) return;
   const next = state.speed === 1 ? 2 : state.speed === 2 ? 3 : 1;
   state.speed = next;
   buttons.speed.textContent = `x${next}`;
@@ -101,6 +104,11 @@ export function initHud() {
   for (const icon of panel.querySelectorAll(".status-icon")) {
     icon.addEventListener("click", () => flashStatus(icon));
   }
+
+  on("game:victory", () => {
+    if (tickHandle !== null) clearInterval(tickHandle);
+    tickHandle = null;
+  });
 
   on("battle:boss-damage", ({ amount, source }) => {
     state.bossHp = Math.max(0, state.bossHp - amount);

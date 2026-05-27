@@ -83,6 +83,7 @@ function addXp(playerKey, amount) {
 }
 
 function damageBoss(amount, source) {
+  if (state.gameOver) return;
   state.bossHp = Math.max(0, state.bossHp - amount);
   flash(els.boss, "is-hit", 360);
   setBossHpVisual();
@@ -90,6 +91,16 @@ function damageBoss(amount, source) {
   if (source && PLAYER_KEYS.includes(playerForSource(source))) {
     addXp(playerForSource(source), Math.max(2, Math.round(amount * 1.2)));
   }
+  if (state.bossHp <= 0) handleVictory();
+}
+
+function handleVictory() {
+  if (state.gameOver) return;
+  state.gameOver = true;
+  state.paused = true;
+  stopAiLoops();
+  if (els.boss) els.boss.classList.add("is-defeated");
+  emit("game:victory", {});
 }
 
 function playerForSource(source) {

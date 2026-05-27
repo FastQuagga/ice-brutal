@@ -72,7 +72,7 @@ function renderEnergy() {
 
 function updateLeverState() {
   const notEnough = state.energy < SPIN_COST;
-  els.lever.classList.toggle("is-disabled", state.paused || notEnough);
+  els.lever.classList.toggle("is-disabled", state.paused || state.gameOver || notEnough);
 }
 
 function startRegen() {
@@ -92,7 +92,7 @@ function pickResultRow() {
 
 function spin() {
   if (isSpinning) return;
-  if (state.paused) return;
+  if (state.paused || state.gameOver) return;
   if (state.energy < SPIN_COST) return;
 
   state.energy -= SPIN_COST;
@@ -149,6 +149,12 @@ export function initSlot() {
 
   on("hud:speed", () => {
     startRegen();
+  });
+
+  on("game:victory", () => {
+    if (regenHandle) clearInterval(regenHandle);
+    regenHandle = null;
+    updateLeverState();
   });
 
   on("hud:auto", ({ auto }) => {
