@@ -168,16 +168,6 @@
       </section>
     </main>
 
-    <script>
-      const shell = document.querySelector(".screen-shell");
-
-      function fitScreen() {
-        const scale = Math.min(window.innerWidth / 668, window.innerHeight / 1448, 1);
-        shell.style.setProperty("--screen-scale", scale.toFixed(4));
-      }
-
-      window.addEventListener("resize", fitScreen);
-      fitScreen();
-    </script>
+    <script type="module" src="js/main.js"></script>
   </body>
 </html>

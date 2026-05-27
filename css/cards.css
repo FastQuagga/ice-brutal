@@ -334,3 +334,47 @@
 .hero-card--hunter {
   --badge-asset: url("../assets/icons/class-hunter.png");
 }
+
+.hero-card {
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 220ms ease;
+}
+
+.hero-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 0 26px var(--card-glow),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.16),
+    inset 0 0 0 6px rgba(0, 0, 0, 0.44),
+    0 22px 30px rgba(0, 0, 0, 0.7);
+}
+
+.hero-card.is-selected {
+  transform: translateY(-6px);
+  border-color: #ffe27a;
+  box-shadow:
+    0 0 38px var(--card-glow),
+    0 0 22px rgba(255, 220, 110, 0.78),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.22),
+    inset 0 0 0 6px rgba(0, 0, 0, 0.44),
+    0 22px 30px rgba(0, 0, 0, 0.7);
+}
+
+.hero-health-fill {
+  transition: width 280ms ease-out;
+}
+
+.hero-card.is-healing .hero-health-fill {
+  animation: hero-heal 520ms ease-out;
+}
+
+@keyframes hero-heal {
+  0% {
+    filter: brightness(2) drop-shadow(0 0 12px rgba(140, 255, 160, 0.9));
+  }
+
+  100% {
+    filter: none;
+  }
+}

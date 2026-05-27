@@ -661,3 +661,106 @@
 .slot-progress {
   top: 1071px;
 }
+
+.slot-lever {
+  pointer-events: auto;
+  cursor: pointer;
+  transform-origin: 50% 92%;
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 200ms ease;
+}
+
+.slot-lever:hover {
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 16px rgba(126, 216, 255, 0.55));
+}
+
+.slot-lever.is-pulled {
+  transform: rotate(38deg);
+  transition: transform 140ms ease-in;
+}
+
+.slot-lever.is-disabled {
+  filter: grayscale(0.6) brightness(0.7);
+  cursor: not-allowed;
+}
+
+.reel {
+  position: relative;
+}
+
+.reel-strip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform;
+}
+
+.reel-strip .reel-symbol {
+  flex-shrink: 0;
+}
+
+.reels.is-spinning .reel-strip {
+  animation: reel-spin 220ms linear infinite;
+}
+
+.reels.is-spinning .reel:nth-child(2) .reel-strip {
+  animation-duration: 180ms;
+}
+
+.reels.is-spinning .reel:nth-child(3) .reel-strip {
+  animation-duration: 260ms;
+}
+
+@keyframes reel-spin {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-52px);
+  }
+}
+
+.reels.is-result .reel-symbol {
+  animation: symbol-pop 380ms ease-out;
+}
+
+@keyframes symbol-pop {
+  0% {
+    transform: scale(0.7);
+    filter: brightness(2);
+  }
+
+  60% {
+    transform: scale(1.15);
+  }
+
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+.energy-value,
+.slot-progress-label {
+  transition: color 200ms ease;
+}
+
+.slot-progress-fill {
+  transition: width 360ms ease-out;
+}
+
+.energy-dial.is-full {
+  animation: energy-full 0.9s ease-in-out infinite;
+}
+
+@keyframes energy-full {
+  0%,
+  100% {
+    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.64));
+  }
+
+  50% {
+    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.64))
+      drop-shadow(0 0 22px rgba(126, 216, 255, 0.9));
+  }
+}

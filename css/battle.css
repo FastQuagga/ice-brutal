@@ -598,6 +598,141 @@
   display: none;
 }
 
+.player.is-shooting .muzzle-flash {
+  display: block;
+}
+
+.player.is-casting::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(180, 240, 255, 0.85) 0 18%, rgba(80, 180, 255, 0.45) 30% 55%, transparent 65%);
+  filter: blur(2px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: cast-pulse 520ms ease-out forwards;
+  z-index: 15;
+}
+
+@keyframes cast-pulse {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.8);
+  }
+}
+
+.boss.is-hit {
+  animation: unit-hit 340ms ease-out;
+}
+
+.enemy.is-hit {
+  animation: unit-hit 260ms ease-out;
+}
+
+@keyframes unit-hit {
+  0% {
+    filter: brightness(2.2) saturate(0.4) drop-shadow(0 0 14px rgba(255, 110, 110, 0.85));
+    transform: translateX(-3px) scale(1.02);
+  }
+
+  60% {
+    transform: translateX(3px) scale(1);
+  }
+
+  100% {
+    filter: none;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.enemy--1.is-hit { animation: unit-hit-1 260ms ease-out; }
+.enemy--2.is-hit { animation: unit-hit-2 260ms ease-out; }
+.enemy--3.is-hit { animation: unit-hit-3 260ms ease-out; }
+.enemy--4.is-hit { animation: unit-hit-4 260ms ease-out; }
+.enemy--5.is-hit { animation: unit-hit-5 260ms ease-out; }
+.enemy--6.is-hit { animation: unit-hit-6 260ms ease-out; }
+.enemy--7.is-hit { animation: unit-hit-7 260ms ease-out; }
+
+@keyframes unit-hit-1 {
+  0%, 100% { transform: scale(0.9) rotate(-8deg); }
+  40% { transform: scale(0.94) rotate(-8deg) translateX(-3px); filter: brightness(2) drop-shadow(0 0 12px rgba(255, 110, 110, 0.9)); }
+}
+
+@keyframes unit-hit-2 {
+  0%, 100% { transform: scale(0.95) rotate(7deg); }
+  40% { transform: scale(0.99) rotate(7deg) translateX(3px); filter: brightness(2) drop-shadow(0 0 12px rgba(255, 110, 110, 0.9)); }
+}
+
+@keyframes unit-hit-3 {
+  0%, 100% { transform: scale(0.92) rotate(8deg); }
+  40% { transform: scale(0.96) rotate(8deg) translateX(-3px); filter: brightness(2) drop-shadow(0 0 12px rgba(255, 110, 110, 0.9)); }
+}
+
+@keyframes unit-hit-4 {
+  0%, 100% { transform: scale(0.96) rotate(-7deg); }
+  40% { transform: scale(1) rotate(-7deg) translateX(3px); filter: brightness(2) drop-shadow(0 0 12px rgba(255, 110, 110, 0.9)); }
+}
+
+@keyframes unit-hit-5 {
+  0%, 100% { transform: scale(1.02) rotate(5deg); }
+  40% { transform: scale(1.06) rotate(5deg) translateX(-3px); filter: brightness(2) drop-shadow(0 0 12px rgba(255, 110, 110, 0.9)); }
+}
+
+@keyframes unit-hit-6 {
+  0%, 100% { transform: scale(1.02) rotate(-5deg); }
+  40% { transform: scale(1.06) rotate(-5deg) translateX(3px); filter: brightness(2) drop-shadow(0 0 12px rgba(255, 110, 110, 0.9)); }
+}
+
+@keyframes unit-hit-7 {
+  0%, 100% { transform: scale(0.82); }
+  40% { transform: scale(0.86) translateX(-3px); filter: brightness(2) drop-shadow(0 0 12px rgba(255, 110, 110, 0.9)); }
+}
+
+.enemy.is-dead {
+  animation: enemy-die 520ms ease-in forwards;
+  pointer-events: none;
+}
+
+@keyframes enemy-die {
+  0% {
+    opacity: 1;
+  }
+
+  60% {
+    filter: brightness(0.4) blur(1px);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.7);
+    filter: brightness(0.2) blur(3px);
+  }
+}
+
+.player.is-highlighted {
+  filter:
+    drop-shadow(0 18px 13px rgba(0, 5, 11, 0.64))
+    drop-shadow(0 0 18px rgba(255, 220, 110, 0.9));
+}
+
+.unit-hp-fill {
+  transition: width 280ms ease-out;
+}
+
 .player--tank .unit-class {
   background: url("../assets/icons/class-tank.png") center / contain no-repeat;
   border: 0;
