@@ -19,9 +19,9 @@ export const state = {
   ],
 
   players: {
-    tank: { hp: 78, hpMax: 100 },
-    mage: { hp: 78, hpMax: 100 },
-    hunter: { hp: 78, hpMax: 100 },
+    tank: { hp: 78, hpMax: 100, xp: 0, xpMax: 100, level: 8, cardKey: "warrior" },
+    mage: { hp: 78, hpMax: 100, xp: 0, xpMax: 100, level: 12, cardKey: "mage" },
+    hunter: { hp: 78, hpMax: 100, xp: 0, xpMax: 100, level: 9, cardKey: "hunter" },
   },
 
   energy: 35,

@@ -733,6 +733,73 @@
   transition: width 280ms ease-out;
 }
 
+.boss.is-attacking {
+  animation: boss-attack 460ms ease-out;
+}
+
+@keyframes boss-attack {
+  0%,
+  100% {
+    transform: translateY(0);
+    filter:
+      drop-shadow(0 30px 28px rgba(0, 4, 10, 0.72))
+      drop-shadow(0 0 18px rgba(75, 190, 255, 0.26));
+  }
+
+  35% {
+    transform: translateY(-10px);
+    filter:
+      drop-shadow(0 30px 28px rgba(0, 4, 10, 0.72))
+      drop-shadow(0 0 22px rgba(255, 90, 90, 0.85));
+  }
+
+  70% {
+    transform: translateY(4px);
+  }
+}
+
+.enemy.is-attacking {
+  animation: enemy-jab 320ms ease-out;
+}
+
+@keyframes enemy-jab {
+  0%,
+  100% {
+    filter: drop-shadow(0 14px 12px rgba(0, 4, 8, 0.58));
+  }
+
+  50% {
+    filter:
+      brightness(1.4)
+      drop-shadow(0 14px 12px rgba(0, 4, 8, 0.58))
+      drop-shadow(0 0 12px rgba(255, 130, 80, 0.85));
+  }
+}
+
+.player.is-hurt {
+  animation: player-hurt 360ms ease-out;
+}
+
+@keyframes player-hurt {
+  0%,
+  100% {
+    transform: translateX(0);
+    filter: drop-shadow(0 18px 13px rgba(0, 5, 11, 0.64));
+  }
+
+  25% {
+    transform: translateX(-4px);
+    filter:
+      brightness(0.8)
+      drop-shadow(0 18px 13px rgba(0, 5, 11, 0.64))
+      drop-shadow(0 0 14px rgba(255, 80, 80, 0.9));
+  }
+
+  60% {
+    transform: translateX(4px);
+  }
+}
+
 .player--tank .unit-class {
   background: url("../assets/icons/class-tank.png") center / contain no-repeat;
   border: 0;
