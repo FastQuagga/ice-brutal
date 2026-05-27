@@ -665,8 +665,8 @@
 .slot-lever {
   pointer-events: auto;
   cursor: pointer;
-  transform-origin: 50% 92%;
-  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 200ms ease;
+  transform-origin: 50% 100%;
+  transition: transform 110ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 200ms ease;
 }
 
 .slot-lever:hover {
@@ -674,8 +674,8 @@
 }
 
 .slot-lever.is-pulled {
-  transform: rotate(38deg);
-  transition: transform 140ms ease-in;
+  transform: perspective(420px) rotateX(58deg) translateY(6px);
+  transition: transform 70ms ease-in;
 }
 
 .slot-lever.is-disabled {
@@ -699,15 +699,15 @@
 }
 
 .reels.is-spinning .reel-strip {
-  animation: reel-spin 220ms linear infinite;
+  animation: reel-spin 110ms linear infinite;
 }
 
 .reels.is-spinning .reel:nth-child(2) .reel-strip {
-  animation-duration: 180ms;
+  animation-duration: 90ms;
 }
 
 .reels.is-spinning .reel:nth-child(3) .reel-strip {
-  animation-duration: 260ms;
+  animation-duration: 130ms;
 }
 
 @keyframes reel-spin {

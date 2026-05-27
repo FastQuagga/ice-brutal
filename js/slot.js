@@ -5,9 +5,12 @@ const SYMBOLS = ["bullets", "ice", "gem", "shield", "fire", "medkit"];
 const ROW_HEIGHT = 52;
 const VISIBLE_ROWS = 3;
 const FILLER_ROWS = 14;
+const SPIN_COST = 25;
+const REGEN_PER_TICK = 1;
 
 const els = {};
 let isSpinning = false;
+let regenHandle = null;
 
 function randomSymbol() {
   return SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
@@ -52,19 +55,23 @@ function renderEnergy() {
   const pct = Math.min(100, (state.energy / state.energyMax) * 100);
   els.progressFill.style.width = `${pct}%`;
   els.energyDial.classList.toggle("is-full", state.energy >= state.energyMax);
+  updateLeverState();
 }
 
-function addEnergy(delta) {
-  state.energy = Math.max(0, Math.min(state.energyMax, state.energy + delta));
-  renderEnergy();
+function updateLeverState() {
+  const notEnough = state.energy < SPIN_COST;
+  els.lever.classList.toggle("is-disabled", state.paused || notEnough);
+}
 
-  if (state.energy >= state.energyMax) {
-    emit("slot:ulti", {});
-    setTimeout(() => {
-      state.energy = 0;
-      renderEnergy();
-    }, 900);
-  }
+function startRegen() {
+  if (regenHandle !== null) clearInterval(regenHandle);
+  const intervalMs = Math.max(50, Math.round(1000 / state.speed));
+  regenHandle = setInterval(() => {
+    if (state.paused) return;
+    if (state.energy >= state.energyMax) return;
+    state.energy = Math.min(state.energyMax, state.energy + REGEN_PER_TICK);
+    renderEnergy();
+  }, intervalMs);
 }
 
 function pickResultRow() {
@@ -74,10 +81,14 @@ function pickResultRow() {
 function spin() {
   if (isSpinning) return;
   if (state.paused) return;
+  if (state.energy < SPIN_COST) return;
+
+  state.energy -= SPIN_COST;
+  renderEnergy();
 
   isSpinning = true;
   els.lever.classList.add("is-pulled");
-  setTimeout(() => els.lever.classList.remove("is-pulled"), 320);
+  setTimeout(() => els.lever.classList.remove("is-pulled"), 130);
 
   const result = pickResultRow();
 
@@ -89,8 +100,8 @@ function spin() {
 
   els.reelsContainer.classList.add("is-spinning");
 
-  const baseDuration = 700 / state.speed;
-  const reelStops = [baseDuration, baseDuration + 200 / state.speed, baseDuration + 400 / state.speed];
+  const baseDuration = 350 / state.speed;
+  const reelStops = [baseDuration, baseDuration + 100 / state.speed, baseDuration + 200 / state.speed];
 
   reelStops.forEach((delay, i) => {
     setTimeout(() => {
@@ -112,27 +123,10 @@ function spin() {
         setTimeout(() => els.reelsContainer.classList.remove("is-result"), 420);
         isSpinning = false;
 
-        const energyGain = computeEnergyGain(result);
-        if (energyGain > 0) addEnergy(energyGain);
-
         emit("slot:result", { symbols: result });
       }
     }, delay);
   });
-}
-
-function computeEnergyGain(result) {
-  let gain = 0;
-  for (const s of result) {
-    if (s === "gem") gain += 12;
-    else if (s === "fire") gain += 5;
-    else gain += 2;
-  }
-  const counts = result.reduce((acc, s) => ((acc[s] = (acc[s] || 0) + 1), acc), {});
-  const max = Math.max(...Object.values(counts));
-  if (max >= 2) gain += 6;
-  if (max === 3) gain += 14;
-  return gain;
 }
 
 export function initSlot() {
@@ -146,11 +140,16 @@ export function initSlot() {
 
   wrapInitialSymbols();
   renderEnergy();
+  startRegen();
 
   els.lever.addEventListener("click", spin);
 
-  on("hud:pause", ({ paused }) => {
-    els.lever.classList.toggle("is-disabled", paused);
+  on("hud:pause", () => {
+    updateLeverState();
+  });
+
+  on("hud:speed", () => {
+    startRegen();
   });
 
   on("hud:auto", ({ auto }) => {

@@ -116,16 +116,6 @@ function handleSpinResult({ symbols }) {
   }
 }
 
-function handleUlti() {
-  cast(els.players.mage, 800);
-  shoot(els.players.tank, 600);
-  shoot(els.players.hunter, 600);
-  damageBoss(18, "mage");
-  for (const enemy of state.enemies) {
-    if (enemy.alive) damageEnemy(enemy, 80);
-  }
-}
-
 export function initBattle() {
   els.boss = document.querySelector(".boss");
   els.enemies = [
@@ -152,5 +142,4 @@ export function initBattle() {
   }
 
   on("slot:result", handleSpinResult);
-  on("slot:ulti", handleUlti);
 }
