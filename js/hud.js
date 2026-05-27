@@ -17,9 +17,10 @@ function renderTimer() {
 }
 
 function renderBossHp() {
-  const pct = Math.max(0, Math.round((state.bossHp / state.bossHpMax) * 100));
+  const current = Math.max(0, Math.round(state.bossHp));
+  const pct = Math.max(0, Math.round((current / state.bossHpMax) * 100));
   els.bossHpFill.style.width = `${pct}%`;
-  els.bossPercent.textContent = `${pct}%`;
+  els.bossPercent.textContent = `${current}/${state.bossHpMax}`;
   if (pct <= 25) els.bossPercent.style.color = "#ff8a7a";
   else els.bossPercent.style.color = "";
 }

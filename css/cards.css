@@ -289,6 +289,22 @@
     0 0 12px rgba(85, 217, 65, 0.74);
 }
 
+.hero-hp-text {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.9),
+    0 0 4px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+
 /* Bitmap asset pass: generated portraits and class badges. */
 .hero-portrait {
   background-position: center;

@@ -66,6 +66,8 @@ function renderHeroHp(playerKey) {
   if (cardEl) {
     const fill = cardEl.querySelector(".hero-health-fill");
     if (fill) fill.style.width = `${p.hp}%`;
+    const text = cardEl.querySelector(".hero-hp-text");
+    if (text) text.textContent = `${Math.round(p.hp)}/${p.hpMax}`;
   }
 }
 
