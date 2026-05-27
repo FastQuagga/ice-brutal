@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ледяной Брутал</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/battle.css">
+    <link rel="stylesheet" href="css/hud.css">
+    <link rel="stylesheet" href="css/slot.css">
+    <link rel="stylesheet" href="css/cards.css">
+  </head>
+  <body>
+    <main class="screen-shell" aria-label="Игровой экран боя с ледяным боссом">
+      <section class="game-screen">
+        <div class="arena-background"></div>
+        <div class="arena-vignette"></div>
+        <div class="snow-particles"></div>
+
+        <section class="battle-layer" aria-label="Боевая сцена">
+          <div class="danger-ring"></div>
+
+          <div class="enemy enemy--1">
+            <div class="unit-bar"><span class="unit-hp"><span class="unit-hp-fill"></span></span></div>
+          </div>
+          <div class="enemy enemy--2">
+            <div class="unit-bar"><span class="unit-hp"><span class="unit-hp-fill"></span></span></div>
+          </div>
+          <div class="enemy enemy--3">
+            <div class="unit-bar"><span class="unit-hp"><span class="unit-hp-fill"></span></span></div>
+          </div>
+          <div class="enemy enemy--4">
+            <div class="unit-bar"><span class="unit-hp"><span class="unit-hp-fill"></span></span></div>
+          </div>
+          <div class="enemy enemy--5">
+            <div class="unit-bar"><span class="unit-hp"><span class="unit-hp-fill"></span></span></div>
+          </div>
+          <div class="enemy enemy--6">
+            <div class="unit-bar"><span class="unit-hp"><span class="unit-hp-fill"></span></span></div>
+          </div>
+          <div class="enemy enemy--7">
+            <div class="unit-bar"><span class="unit-hp"><span class="unit-hp-fill"></span></span></div>
+          </div>
+
+          <div class="boss" aria-label="Ледяной Брутал"></div>
+
+          <div class="player player--tank">
+            <div class="unit-bar">
+              <span class="unit-class unit-class--blue"></span>
+              <span class="unit-hp"><span class="unit-hp-fill"></span></span>
+            </div>
+            <span class="muzzle-flash"></span>
+          </div>
+          <div class="player player--mage">
+            <div class="unit-bar">
+              <span class="unit-class unit-class--purple"></span>
+              <span class="unit-hp"><span class="unit-hp-fill"></span></span>
+            </div>
+          </div>
+          <div class="player player--hunter">
+            <div class="unit-bar">
+              <span class="unit-class unit-class--green"></span>
+              <span class="unit-hp"><span class="unit-hp-fill"></span></span>
+            </div>
+            <span class="muzzle-flash"></span>
+          </div>
+        </section>
+
+        <section class="hud" aria-label="Верхний интерфейс">
+          <nav class="side-controls" aria-label="Управление боем">
+            <button class="hud-btn hud-btn--pause" type="button" aria-label="Пауза">II</button>
+            <button class="hud-btn hud-btn--auto" type="button">AUTO</button>
+            <button class="hud-btn hud-btn--speed" type="button">x2</button>
+          </nav>
+
+          <div class="boss-panel">
+            <div class="boss-portrait" aria-hidden="true"></div>
+            <div class="boss-title">ЛЕДЯНОЙ БРУТАЛ</div>
+            <div class="boss-health">
+              <div class="boss-health-fill"></div>
+              <div class="boss-percent">68%</div>
+            </div>
+            <div class="status-row">
+              <span class="status-icon status-icon--shield" data-count="3"></span>
+              <span class="status-icon status-icon--ice"></span>
+              <span class="status-icon status-icon--fire"></span>
+            </div>
+          </div>
+
+          <button class="settings-btn" type="button" aria-label="Настройки"></button>
+          <div class="timer">01:24</div>
+
+          <aside class="damage-panel" aria-label="Нанесенный урон">
+            <div class="damage-title">НАНЕСЕННЫЙ УРОН</div>
+            <div class="damage-row damage-row--mage">
+              <span class="damage-avatar"></span>
+              <span class="damage-meter"><span class="damage-fill"></span></span>
+              <span class="damage-value">2.3M</span>
+            </div>
+            <div class="damage-row damage-row--warrior">
+              <span class="damage-avatar"></span>
+              <span class="damage-meter"><span class="damage-fill"></span></span>
+              <span class="damage-value">1.8M</span>
+            </div>
+            <div class="damage-row damage-row--hunter">
+              <span class="damage-avatar"></span>
+              <span class="damage-meter"><span class="damage-fill"></span></span>
+              <span class="damage-value">1.1M</span>
+            </div>
+          </aside>
+        </section>
+
+        <section class="slot-layer" aria-label="Слот-механика">
+          <div class="slot-machine">
+            <div class="energy-dial">
+              <div class="energy-orb"></div>
+              <div class="energy-value">35</div>
+              <div class="energy-max">МАКС: 100</div>
+            </div>
+
+            <div class="reels">
+              <div class="reel">
+                <span class="reel-symbol symbol--bullets"></span>
+                <span class="reel-symbol symbol--ice"></span>
+                <span class="reel-symbol symbol--gem"></span>
+              </div>
+              <div class="reel">
+                <span class="reel-symbol symbol--shield"></span>
+                <span class="reel-symbol symbol--shield"></span>
+                <span class="reel-symbol symbol--bullets"></span>
+              </div>
+              <div class="reel">
+                <span class="reel-symbol symbol--ice"></span>
+                <span class="reel-symbol symbol--fire"></span>
+                <span class="reel-symbol symbol--medkit"></span>
+              </div>
+            </div>
+
+            <div class="slot-lever"></div>
+          </div>
+
+          <div class="slot-progress">
+            <div class="slot-progress-fill"></div>
+            <div class="slot-progress-label">35/100</div>
+          </div>
+        </section>
+
+        <section class="cards-layer" aria-label="Карточки героев">
+          <article class="hero-card hero-card--warrior">
+            <span class="hero-badge"></span>
+            <div class="hero-portrait"></div>
+            <div class="hero-level">8</div>
+            <div class="hero-health"><span class="hero-health-fill"></span></div>
+          </article>
+          <article class="hero-card hero-card--mage">
+            <span class="hero-badge"></span>
+            <div class="hero-portrait"></div>
+            <div class="hero-level">12</div>
+            <div class="hero-health"><span class="hero-health-fill"></span></div>
+          </article>
+          <article class="hero-card hero-card--hunter">
+            <span class="hero-badge"></span>
+            <div class="hero-portrait"></div>
+            <div class="hero-level">9</div>
+            <div class="hero-health"><span class="hero-health-fill"></span></div>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script>
+      const shell = document.querySelector(".screen-shell");
+
+      function fitScreen() {
+        const scale = Math.min(window.innerWidth / 668, window.innerHeight / 1448, 1);
+        shell.style.setProperty("--screen-scale", scale.toFixed(4));
+      }
+
+      window.addEventListener("resize", fitScreen);
+      fitScreen();
+    </script>
+  </body>
+</html>

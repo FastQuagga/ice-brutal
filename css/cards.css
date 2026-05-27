@@ -1,0 +1,336 @@
+.cards-layer,
+.cards-layer * {
+  box-sizing: border-box;
+}
+
+.cards-layer {
+  position: absolute;
+  left: 30px;
+  top: 1170px;
+  width: 608px;
+  height: 250px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.hero-card {
+  --card-color: #1e86d8;
+  --card-glow: rgba(30, 134, 216, 0.45);
+  --hero-level: "8";
+  --hero-hp: 88%;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 3px solid var(--card-color);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 23%),
+    radial-gradient(circle at 50% 4%, var(--card-glow), transparent 42%),
+    linear-gradient(145deg, #172536 0%, #07111e 48%, #03070d 100%);
+  box-shadow:
+    0 0 18px var(--card-glow),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.11),
+    inset 0 0 0 6px rgba(0, 0, 0, 0.44),
+    0 16px 26px rgba(0, 0, 0, 0.62);
+}
+
+.hero-card::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  z-index: 1;
+  border: 1px solid rgba(235, 205, 135, 0.48);
+  border-radius: 5px;
+  box-shadow:
+    inset 0 0 18px rgba(0, 0, 0, 0.82),
+    0 0 12px rgba(0, 0, 0, 0.42);
+  pointer-events: none;
+}
+
+.hero-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  height: 72px;
+  background:
+    linear-gradient(180deg, transparent, rgba(2, 5, 9, 0.84) 42%, #02050a 100%),
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  pointer-events: none;
+}
+
+.hero-card--warrior {
+  --card-color: #1e86d8;
+  --card-glow: rgba(30, 134, 216, 0.45);
+  --hero-level: "8";
+  --hero-hp: 91%;
+}
+
+.hero-card--mage {
+  --card-color: #8c55ff;
+  --card-glow: rgba(140, 85, 255, 0.45);
+  --hero-level: "12";
+  --hero-hp: 76%;
+}
+
+.hero-card--hunter {
+  --card-color: #58c96d;
+  --card-glow: rgba(88, 201, 109, 0.45);
+  --hero-level: "9";
+  --hero-hp: 84%;
+}
+
+.hero-portrait {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  right: 14px;
+  bottom: 42px;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: 5px;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.18), transparent 20%),
+    linear-gradient(180deg, #2a405c 0%, #101d2d 52%, #070c13 100%);
+}
+
+.hero-portrait::before,
+.hero-portrait::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.hero-card--warrior .hero-portrait {
+  background:
+    radial-gradient(ellipse at 50% 21%, #f0b47a 0 15%, transparent 16%),
+    radial-gradient(ellipse at 50% 40%, #a84e21 0 24%, transparent 25%),
+    linear-gradient(88deg, transparent 0 28%, rgba(54, 106, 161, 0.75) 29% 35%, transparent 36% 100%),
+    linear-gradient(272deg, transparent 0 28%, rgba(54, 106, 161, 0.75) 29% 35%, transparent 36% 100%),
+    radial-gradient(circle at 50% 7%, #c76d29 0 16%, transparent 17%),
+    linear-gradient(180deg, #263d59 0%, #112338 56%, #07101d 100%);
+}
+
+.hero-card--warrior .hero-portrait::before {
+  top: 38px;
+  width: 76px;
+  height: 92px;
+  border-radius: 48% 48% 40% 40%;
+  background:
+    radial-gradient(ellipse at 50% 72%, #8b3219 0 34%, transparent 35%),
+    radial-gradient(ellipse at 50% 36%, #f3b277 0 42%, transparent 43%),
+    linear-gradient(180deg, #d56f28 0 25%, transparent 26% 100%);
+  box-shadow: 0 0 24px rgba(24, 121, 205, 0.36);
+}
+
+.hero-card--warrior .hero-portrait::after {
+  bottom: -18px;
+  width: 132px;
+  height: 92px;
+  border-radius: 48% 48% 0 0;
+  background:
+    linear-gradient(90deg, #1b5f92, #223449 52%, #1b5f92),
+    radial-gradient(ellipse at 50% 0, rgba(231, 184, 90, 0.7), transparent 46%);
+  box-shadow: inset 0 18px 0 rgba(221, 160, 72, 0.42);
+}
+
+.hero-card--mage .hero-portrait {
+  background:
+    radial-gradient(ellipse at 50% 19%, #f5d6be 0 14%, transparent 15%),
+    radial-gradient(ellipse at 50% 26%, #e8edf4 0 25%, transparent 26%),
+    radial-gradient(ellipse at 50% 58%, rgba(116, 85, 197, 0.9) 0 35%, transparent 36%),
+    linear-gradient(180deg, #2b2755 0%, #151a35 56%, #070b16 100%);
+}
+
+.hero-card--mage .hero-portrait::before {
+  top: 24px;
+  width: 92px;
+  height: 124px;
+  border-radius: 48% 48% 38% 38%;
+  background:
+    radial-gradient(ellipse at 50% 36%, #f2c6aa 0 34%, transparent 35%),
+    linear-gradient(90deg, #dbe7f2 0 24%, transparent 25% 75%, #dbe7f2 76% 100%),
+    linear-gradient(180deg, #f7fbff 0 42%, #cfdde9 43% 100%);
+  box-shadow: 0 0 26px rgba(155, 100, 255, 0.38);
+}
+
+.hero-card--mage .hero-portrait::after {
+  bottom: -14px;
+  width: 142px;
+  height: 94px;
+  border-radius: 50% 50% 0 0;
+  background:
+    radial-gradient(ellipse at 50% 8%, #edf4f7 0 24%, transparent 25%),
+    linear-gradient(90deg, #4a2b80, #241b49 52%, #4a2b80);
+  box-shadow: inset 0 18px 0 rgba(231, 238, 243, 0.76);
+}
+
+.hero-card--hunter .hero-portrait {
+  background:
+    radial-gradient(ellipse at 50% 33%, #d49b6a 0 13%, transparent 14%),
+    linear-gradient(180deg, transparent 0 15%, #3b2d22 16% 26%, transparent 27% 100%),
+    radial-gradient(ellipse at 50% 60%, rgba(61, 125, 70, 0.84) 0 38%, transparent 39%),
+    linear-gradient(180deg, #243a31 0%, #111f1e 58%, #07100e 100%);
+}
+
+.hero-card--hunter .hero-portrait::before {
+  top: 28px;
+  width: 118px;
+  height: 52px;
+  border-radius: 50% 50% 18% 18%;
+  background:
+    linear-gradient(180deg, #4a3729 0 43%, #251913 44% 100%);
+  box-shadow:
+    0 18px 0 -2px #cf9568,
+    0 38px 26px rgba(77, 174, 88, 0.28);
+}
+
+.hero-card--hunter .hero-portrait::after {
+  bottom: -16px;
+  width: 132px;
+  height: 100px;
+  border-radius: 46% 46% 0 0;
+  background:
+    linear-gradient(70deg, transparent 0 17%, rgba(165, 109, 52, 0.9) 18% 23%, transparent 24% 100%),
+    linear-gradient(290deg, transparent 0 17%, rgba(165, 109, 52, 0.9) 18% 23%, transparent 24% 100%),
+    linear-gradient(90deg, #265b35, #1d3528 52%, #265b35);
+  box-shadow: inset 0 17px 0 rgba(42, 72, 49, 0.86);
+}
+
+.hero-badge {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  z-index: 4;
+  width: 44px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  clip-path: polygon(50% 0, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.32), transparent 36%),
+    linear-gradient(145deg, var(--card-color), #09121d 76%);
+  box-shadow:
+    0 0 14px var(--card-glow),
+    inset 0 0 0 3px rgba(236, 204, 125, 0.58),
+    inset 0 -8px 12px rgba(0, 0, 0, 0.52);
+}
+
+.hero-badge::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: rgba(247, 226, 157, 0.96);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 56%, 79% 91%, 50% 69%, 21% 91%, 32% 56%, 2% 35%, 39% 35%);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.8));
+}
+
+.hero-level {
+  position: absolute;
+  left: 12px;
+  bottom: 22px;
+  z-index: 5;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgba(248, 213, 122, 0.95);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 30%, #36455f, #111929 58%, #03060b 100%);
+  color: #fff5cc;
+  font: 800 0/1 Georgia, "Times New Roman", serif;
+  text-shadow:
+    0 2px 2px rgba(0, 0, 0, 0.9),
+    0 0 8px rgba(247, 202, 96, 0.8);
+  box-shadow:
+    0 0 14px rgba(0, 0, 0, 0.76),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.12);
+}
+
+.hero-level::before {
+  content: var(--hero-level);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.hero-health {
+  position: absolute;
+  left: 62px;
+  right: 12px;
+  bottom: 31px;
+  z-index: 5;
+  height: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.78);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, #1b2630, #05080d);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.9),
+    0 0 8px rgba(66, 199, 75, 0.28);
+}
+
+.hero-health-fill {
+  width: var(--hero-hp);
+  height: 100%;
+  border-radius: inherit;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0 28%, transparent 29% 100%),
+    linear-gradient(90deg, #1d9f34 0%, #55d941 48%, #8dff62 100%);
+  box-shadow:
+    inset 0 -4px 6px rgba(0, 0, 0, 0.24),
+    0 0 12px rgba(85, 217, 65, 0.74);
+}
+
+/* Bitmap asset pass: generated portraits and class badges. */
+.hero-portrait {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.hero-portrait::before,
+.hero-portrait::after {
+  display: none;
+}
+
+.hero-card--warrior .hero-portrait {
+  background-image: url("../assets/characters/hero-warrior.webp");
+}
+
+.hero-card--mage .hero-portrait {
+  background-image: url("../assets/characters/hero-ice-mage.webp");
+}
+
+.hero-card--hunter .hero-portrait {
+  background-image: url("../assets/characters/hero-hunter.webp");
+}
+
+.hero-badge {
+  clip-path: none;
+  background: var(--badge-asset) center / contain no-repeat;
+  box-shadow: 0 0 14px var(--card-glow);
+}
+
+.hero-badge::before {
+  display: none;
+}
+
+.hero-card--warrior {
+  --badge-asset: url("../assets/icons/class-tank.png");
+}
+
+.hero-card--mage {
+  --badge-asset: url("../assets/icons/class-ice.png");
+}
+
+.hero-card--hunter {
+  --badge-asset: url("../assets/icons/class-hunter.png");
+}

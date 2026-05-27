@@ -1,0 +1,124 @@
+:root {
+  --screen-width: 668px;
+  --screen-height: 1448px;
+  --screen-scale: 1;
+  --bg-deep: #05111f;
+  --bg-blue: #0b2238;
+  --ice: #7ed8ff;
+  --ice-strong: #2aa8ff;
+  --hp-red: #b72f36;
+  --hp-red-bright: #ff5b49;
+  --hp-green: #55d941;
+  --metal: #1a2430;
+  --metal-light: #3d4652;
+  --gold: #c9913d;
+  --gold-light: #f0c46a;
+  --purple: #8c55ff;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #f4f8ff;
+  background: #020812;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 10%, rgba(31, 72, 112, 0.28), transparent 42%),
+    linear-gradient(180deg, #061426, #01040a);
+  letter-spacing: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.screen-shell {
+  position: relative;
+  width: calc(var(--screen-width) * var(--screen-scale));
+  height: calc(var(--screen-height) * var(--screen-scale));
+}
+
+.game-screen {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--screen-width);
+  height: var(--screen-height);
+  overflow: hidden;
+  isolation: isolate;
+  transform: scale(var(--screen-scale));
+  transform-origin: left top;
+  background: var(--bg-deep);
+  box-shadow:
+    0 28px 90px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(129, 191, 255, 0.12);
+}
+
+.game-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.18), transparent 14%, transparent 78%, rgba(0, 0, 0, 0.42)),
+    radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.42) 100%);
+  mix-blend-mode: multiply;
+}
+
+.battle-layer,
+.hud,
+.slot-layer,
+.cards-layer,
+.arena-background,
+.arena-vignette,
+.snow-particles {
+  position: absolute;
+  inset: 0;
+}
+
+.battle-layer {
+  z-index: 4;
+}
+
+.hud {
+  z-index: 20;
+}
+
+.slot-layer {
+  z-index: 12;
+}
+
+.cards-layer {
+  z-index: 14;
+}
+
+.arena-background {
+  z-index: 0;
+}
+
+.arena-vignette,
+.snow-particles {
+  pointer-events: none;
+}
+
+.arena-vignette {
+  z-index: 2;
+}
+
+.snow-particles {
+  z-index: 3;
+}

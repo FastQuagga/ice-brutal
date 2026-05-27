@@ -1,0 +1,663 @@
+.slot-layer {
+  --slot-ink: #07111c;
+  --slot-metal-dark: #182431;
+  --slot-metal: #3d4854;
+  --slot-metal-light: #8d9ba6;
+  --slot-gold-dark: #85591f;
+  --slot-gold: #c9913d;
+  --slot-gold-light: #f0c46a;
+  --slot-blue: #18bdf7;
+  --slot-blue-dark: #0673d8;
+  --slot-cyan: #7ed8ff;
+  --slot-red: #ff5b49;
+  --slot-green: #56d85f;
+
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  color: #f7fbff;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.75);
+}
+
+.slot-machine {
+  position: absolute;
+  left: 18px;
+  top: 855px;
+  width: 632px;
+  height: 258px;
+  border: 3px solid rgba(239, 194, 93, 0.9);
+  border-radius: 26px 26px 34px 34px;
+  background:
+    radial-gradient(circle at 14% 20%, rgba(126, 216, 255, 0.28), transparent 17%),
+    radial-gradient(circle at 86% 18%, rgba(126, 216, 255, 0.22), transparent 15%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent 18%),
+    linear-gradient(180deg, #5c6873 0%, #1c2835 24%, #07111c 52%, #283744 74%, #121b26 100%);
+  box-shadow:
+    0 12px 26px rgba(0, 0, 0, 0.62),
+    inset 0 0 0 3px rgba(10, 17, 28, 0.72),
+    inset 0 8px 16px rgba(255, 255, 255, 0.16),
+    inset 0 -10px 22px rgba(0, 0, 0, 0.7),
+    0 0 24px rgba(24, 189, 247, 0.2);
+}
+
+.slot-machine::before,
+.slot-machine::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.slot-machine::before {
+  inset: 12px;
+  border: 2px solid rgba(126, 216, 255, 0.32);
+  border-radius: 20px 20px 28px 28px;
+  background:
+    linear-gradient(90deg, transparent 0 18%, rgba(240, 196, 106, 0.65) 18.5% 19.4%, transparent 20% 80%, rgba(240, 196, 106, 0.65) 80.6% 81.5%, transparent 82%),
+    linear-gradient(180deg, rgba(126, 216, 255, 0.12), transparent 34%, rgba(0, 0, 0, 0.28));
+  box-shadow: inset 0 0 18px rgba(126, 216, 255, 0.14);
+}
+
+.slot-machine::after {
+  left: 174px;
+  top: 24px;
+  width: 294px;
+  height: 18px;
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg, transparent, rgba(126, 216, 255, 0.7), transparent),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.25), rgba(5, 19, 34, 0.55));
+  box-shadow: 0 0 18px rgba(24, 189, 247, 0.36);
+}
+
+.energy-dial {
+  position: absolute;
+  left: 18px;
+  top: 42px;
+  width: 146px;
+  height: 146px;
+  border: 4px solid var(--slot-gold-light);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 52%, rgba(126, 216, 255, 0.95) 0 9%, rgba(24, 189, 247, 0.35) 10% 24%, transparent 25%),
+    conic-gradient(from 205deg, var(--slot-blue) 0 126deg, rgba(24, 189, 247, 0.16) 126deg 360deg),
+    radial-gradient(circle at 50% 50%, #0c2942 0 42%, #111c29 43% 61%, #5d6974 62% 70%, #182431 71%);
+  box-shadow:
+    inset 0 0 0 6px rgba(8, 16, 26, 0.82),
+    inset 0 0 18px rgba(126, 216, 255, 0.5),
+    0 4px 12px rgba(0, 0, 0, 0.65),
+    0 0 22px rgba(24, 189, 247, 0.28);
+}
+
+.energy-dial::before,
+.energy-dial::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.energy-dial::before {
+  inset: 17px;
+  border: 2px solid rgba(126, 216, 255, 0.5);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.46), transparent 11%),
+    radial-gradient(circle at 50% 50%, rgba(10, 40, 68, 0.62), rgba(4, 15, 26, 0.84) 64%, transparent 66%);
+}
+
+.energy-dial::after {
+  left: 50%;
+  top: 28px;
+  width: 46px;
+  height: 58px;
+  border-radius: 50% 50% 46% 46%;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.85), transparent 9%),
+    linear-gradient(135deg, #d9fbff 0%, var(--slot-cyan) 35%, #1389ef 70%, #063d91 100%);
+  box-shadow: 0 0 18px rgba(126, 216, 255, 0.72);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.energy-orb {
+  position: absolute;
+  left: 47px;
+  top: 43px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 27%, #ffffff 0 9%, transparent 10%),
+    radial-gradient(circle at 46% 44%, #9ff1ff 0 26%, #1aa8fa 52%, #064890 100%);
+  box-shadow:
+    inset -8px -10px 16px rgba(0, 24, 84, 0.52),
+    0 0 18px rgba(126, 216, 255, 0.72);
+}
+
+.energy-value {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 36px;
+  z-index: 1;
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1;
+  text-align: center;
+  letter-spacing: 0;
+  color: #ffffff;
+  -webkit-text-stroke: 1px rgba(5, 13, 22, 0.8);
+}
+
+.energy-value:empty::before {
+  content: "35";
+}
+
+.energy-max {
+  position: absolute;
+  left: 13px;
+  right: 13px;
+  bottom: 13px;
+  z-index: 1;
+  min-height: 18px;
+  border: 1px solid rgba(240, 196, 106, 0.7);
+  border-radius: 999px;
+  background: rgba(5, 12, 22, 0.72);
+  color: #d8f5ff;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 18px;
+  text-align: center;
+}
+
+.energy-max:empty::before {
+  content: "МАКС: 100";
+}
+
+.reels {
+  position: absolute;
+  left: 178px;
+  top: 51px;
+  width: 296px;
+  height: 144px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 8px;
+  border: 3px solid rgba(240, 196, 106, 0.92);
+  border-radius: 16px;
+  background:
+    linear-gradient(90deg, var(--slot-gold-dark), var(--slot-gold-light) 7%, var(--slot-gold) 12%, transparent 13% 87%, var(--slot-gold) 88%, var(--slot-gold-light) 93%, var(--slot-gold-dark)),
+    linear-gradient(180deg, #08101a, #263341 18%, #0b1420 50%, #273744 82%, #060c14);
+  box-shadow:
+    inset 0 0 0 2px rgba(4, 9, 14, 0.86),
+    inset 0 12px 18px rgba(255, 255, 255, 0.12),
+    0 6px 14px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.reels::before,
+.reels::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  right: 7px;
+  z-index: 4;
+  height: 34px;
+  pointer-events: none;
+}
+
+.reels::before {
+  top: 7px;
+  background: linear-gradient(180deg, rgba(3, 8, 14, 0.78), rgba(3, 8, 14, 0));
+}
+
+.reels::after {
+  bottom: 7px;
+  background: linear-gradient(0deg, rgba(3, 8, 14, 0.82), rgba(3, 8, 14, 0));
+}
+
+.reel {
+  position: relative;
+  display: grid;
+  grid-auto-rows: 43px;
+  align-content: start;
+  justify-items: center;
+  min-width: 0;
+  padding: 2px 3px;
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  border-radius: 10px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.82), transparent 38%),
+    radial-gradient(ellipse at 50% 100%, rgba(0, 0, 0, 0.34), transparent 42%),
+    linear-gradient(90deg, #a7adb0 0%, #eef1ef 18%, #d8dad6 50%, #f7f5ee 78%, #9ca2a4 100%);
+  box-shadow:
+    inset 8px 0 10px rgba(0, 0, 0, 0.18),
+    inset -8px 0 10px rgba(0, 0, 0, 0.2),
+    0 0 0 2px rgba(133, 89, 31, 0.45);
+  overflow: hidden;
+}
+
+.reel::before,
+.reel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  z-index: 2;
+  background: linear-gradient(180deg, var(--slot-gold-dark), var(--slot-gold-light), var(--slot-gold-dark));
+  pointer-events: none;
+}
+
+.reel::before {
+  left: 0;
+}
+
+.reel::after {
+  right: 0;
+}
+
+.reel-symbol {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  margin: 2px auto 3px;
+  border-radius: 10px;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.38));
+}
+
+.reel-symbol::before,
+.reel-symbol::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.symbol--ice::before {
+  left: 11px;
+  top: 3px;
+  width: 16px;
+  height: 31px;
+  clip-path: polygon(50% 0, 88% 30%, 71% 100%, 29% 100%, 12% 30%);
+  background: linear-gradient(135deg, #ffffff 0%, #a7f1ff 28%, #35b8ff 62%, #0759b4 100%);
+  box-shadow: 0 0 10px rgba(126, 216, 255, 0.84);
+}
+
+.symbol--ice::after {
+  left: 4px;
+  top: 13px;
+  width: 30px;
+  height: 12px;
+  clip-path: polygon(0 48%, 39% 0, 100% 52%, 39% 100%);
+  background: rgba(126, 216, 255, 0.74);
+}
+
+.symbol--shield::before {
+  left: 6px;
+  top: 3px;
+  width: 26px;
+  height: 31px;
+  clip-path: polygon(50% 0, 94% 14%, 86% 67%, 50% 100%, 14% 67%, 6% 14%);
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.72), transparent 36%),
+    linear-gradient(135deg, #f9d47f, #c7872d 44%, #6e4318);
+  box-shadow: inset 0 0 0 3px rgba(59, 37, 16, 0.62), 0 0 8px rgba(240, 196, 106, 0.72);
+}
+
+.symbol--shield::after {
+  left: 17px;
+  top: 8px;
+  width: 4px;
+  height: 21px;
+  border-radius: 999px;
+  background: rgba(75, 45, 14, 0.62);
+}
+
+.symbol--bullets::before {
+  left: 6px;
+  top: 8px;
+  width: 26px;
+  height: 8px;
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg, #32210f 0 14%, #f6d47c 15% 68%, #8c5523 69% 100%);
+  box-shadow:
+    0 9px 0 #d19a42,
+    0 18px 0 #b8792e,
+    0 0 8px rgba(240, 196, 106, 0.64);
+  transform: rotate(-14deg);
+}
+
+.symbol--bullets::after {
+  left: 25px;
+  top: 4px;
+  width: 8px;
+  height: 30px;
+  background:
+    radial-gradient(circle at 50% 16%, #fff4b2 0 24%, transparent 25%),
+    radial-gradient(circle at 50% 50%, #fff4b2 0 24%, transparent 25%),
+    radial-gradient(circle at 50% 84%, #fff4b2 0 24%, transparent 25%);
+}
+
+.symbol--fire::before {
+  left: 8px;
+  top: 4px;
+  width: 22px;
+  height: 31px;
+  border-radius: 56% 44% 52% 48%;
+  clip-path: polygon(50% 0, 76% 25%, 93% 52%, 78% 86%, 50% 100%, 18% 86%, 4% 55%, 26% 30%);
+  background: linear-gradient(180deg, #fff5a5 0%, #ffbd38 32%, #ff6b2a 66%, #b7262e 100%);
+  box-shadow: 0 0 13px rgba(255, 91, 73, 0.8);
+}
+
+.symbol--fire::after {
+  left: 14px;
+  top: 13px;
+  width: 11px;
+  height: 19px;
+  border-radius: 50% 50% 44% 44%;
+  background: linear-gradient(180deg, #ffffff, #ffd84c 42%, #ff7b23);
+}
+
+.symbol--medkit::before {
+  left: 5px;
+  top: 9px;
+  width: 28px;
+  height: 22px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #eaffea, #81e48a 45%, #1f9b50);
+  box-shadow:
+    inset 0 0 0 3px rgba(5, 73, 35, 0.55),
+    0 0 9px rgba(86, 216, 95, 0.72);
+}
+
+.symbol--medkit::after {
+  left: 16px;
+  top: 13px;
+  width: 6px;
+  height: 14px;
+  border-radius: 2px;
+  background: #ffffff;
+  box-shadow: 0 0 0 0 #ffffff, -4px 4px 0 0 #ffffff, 4px 4px 0 0 #ffffff;
+}
+
+.symbol--gem::before {
+  left: 5px;
+  top: 5px;
+  width: 28px;
+  height: 28px;
+  clip-path: polygon(50% 0, 90% 22%, 78% 76%, 50% 100%, 22% 76%, 10% 22%);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.92), transparent 25%),
+    linear-gradient(135deg, #d8fcff 0%, #55d8ff 35%, #1c7ff4 68%, #5d45e8 100%);
+  box-shadow: 0 0 12px rgba(85, 216, 255, 0.86);
+}
+
+.symbol--gem::after {
+  left: 11px;
+  top: 10px;
+  width: 16px;
+  height: 13px;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  background: rgba(255, 255, 255, 0.32);
+}
+
+.slot-lever {
+  position: absolute;
+  right: 20px;
+  top: 36px;
+  width: 88px;
+  height: 172px;
+}
+
+.slot-lever::before,
+.slot-lever::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.slot-lever::before {
+  left: 35px;
+  top: 44px;
+  width: 19px;
+  height: 92px;
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.45), transparent 45%),
+    linear-gradient(180deg, var(--slot-gold-light), var(--slot-gold), var(--slot-gold-dark));
+  box-shadow:
+    inset -5px 0 7px rgba(52, 30, 8, 0.54),
+    0 3px 8px rgba(0, 0, 0, 0.55);
+  transform: rotate(-11deg);
+  transform-origin: 50% 100%;
+}
+
+.slot-lever::after {
+  left: 23px;
+  top: 10px;
+  width: 46px;
+  height: 46px;
+  border: 4px solid rgba(240, 196, 106, 0.94);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 25%, #ffffff 0 10%, transparent 11%),
+    radial-gradient(circle at 46% 42%, #9ff1ff 0 27%, var(--slot-blue) 58%, #064c9d 100%);
+  box-shadow:
+    inset -8px -10px 14px rgba(0, 36, 110, 0.5),
+    0 0 16px rgba(24, 189, 247, 0.72),
+    0 5px 10px rgba(0, 0, 0, 0.52);
+}
+
+.slot-progress {
+  position: absolute;
+  left: 195px;
+  top: 1064px;
+  width: 354px;
+  height: 28px;
+  border: 1px solid rgba(150, 180, 210, 0.35);
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 45%),
+    #08101a;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.86),
+    0 0 0 2px rgba(201, 145, 61, 0.32);
+  overflow: hidden;
+}
+
+.slot-progress-fill {
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  bottom: 3px;
+  width: 35%;
+  min-width: 22px;
+  border-radius: inherit;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.42), transparent 42%),
+    linear-gradient(90deg, var(--slot-blue), var(--slot-blue-dark));
+  box-shadow:
+    inset 0 -5px 9px rgba(0, 31, 86, 0.42),
+    0 0 12px rgba(24, 189, 247, 0.72);
+}
+
+.slot-progress-label {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 28px;
+  text-align: center;
+  color: #ffffff;
+  -webkit-text-stroke: 0.5px rgba(3, 9, 16, 0.85);
+}
+
+.slot-progress-label:empty::before {
+  content: "35/100";
+}
+
+/* Bitmap asset pass: slot frame, dial, lever and symbols. */
+.slot-machine {
+  left: 24px;
+  top: 858px;
+  width: 620px;
+  height: 250px;
+  border: 0;
+  border-radius: 0;
+  background: url("../assets/ui/slot-frame-no-lever.png") center / contain no-repeat;
+  box-shadow: 0 18px 26px rgba(0, 0, 0, 0.58);
+}
+
+.slot-machine::before,
+.slot-machine::after {
+  display: none;
+}
+
+.slot-machine::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -22px;
+  display: block;
+  width: 64px;
+  height: 72px;
+  background: url("../assets/ui/slot-center-marker.png") center / contain no-repeat;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.58));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.energy-dial {
+  left: 0;
+  top: 58px;
+  width: 128px;
+  height: 128px;
+  border: 0;
+  background: url("../assets/ui/energy-dial.png") center / contain no-repeat;
+  box-shadow: none;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.64));
+}
+
+.energy-dial::before,
+.energy-dial::after,
+.energy-orb {
+  display: none;
+}
+
+.energy-value {
+  bottom: 25px;
+  font-size: 25px;
+}
+
+.energy-max {
+  left: -3px;
+  right: -3px;
+  bottom: -23px;
+}
+
+.reels {
+  left: 149px;
+  top: 45px;
+  width: 368px;
+  height: 152px;
+  gap: 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.reels::before,
+.reels::after,
+.reel::before,
+.reel::after {
+  display: none;
+}
+
+.reel {
+  grid-auto-rows: 48px;
+  padding: 3px 7px;
+  border: 0;
+  border-radius: 10px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.82), transparent 38%),
+    radial-gradient(ellipse at 50% 100%, rgba(0, 0, 0, 0.34), transparent 42%),
+    linear-gradient(90deg, #a7adb0 0%, #eef1ef 18%, #d8dad6 50%, #f7f5ee 78%, #9ca2a4 100%);
+}
+
+.reel-symbol {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 4px;
+  border-radius: 0;
+  background: var(--symbol-asset) center / contain no-repeat;
+  filter:
+    drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5))
+    drop-shadow(0 0 6px rgba(126, 216, 255, 0.25));
+}
+
+.reel-symbol::before,
+.reel-symbol::after {
+  display: none;
+}
+
+.symbol--ice {
+  --symbol-asset: url("../assets/icons/symbol-ice-crystal.png");
+}
+
+.symbol--shield {
+  --symbol-asset: url("../assets/icons/symbol-shield.png");
+}
+
+.symbol--bullets {
+  --symbol-asset: url("../assets/icons/symbol-bullets.png");
+}
+
+.symbol--fire {
+  --symbol-asset: url("../assets/icons/symbol-fire.png");
+}
+
+.symbol--medkit {
+  --symbol-asset: url("../assets/icons/symbol-medkit.png");
+}
+
+.symbol--gem {
+  --symbol-asset: url("../assets/icons/symbol-blue-gem.png");
+}
+
+.symbol--ice::before,
+.symbol--ice::after,
+.symbol--shield::before,
+.symbol--shield::after,
+.symbol--bullets::before,
+.symbol--bullets::after,
+.symbol--fire::before,
+.symbol--fire::after,
+.symbol--medkit::before,
+.symbol--medkit::after,
+.symbol--gem::before,
+.symbol--gem::after {
+  content: none;
+  display: none;
+}
+
+.slot-lever {
+  right: 3px;
+  top: 27px;
+  width: 74px;
+  height: 210px;
+  background: url("../assets/ui/slot-lever.png") center / contain no-repeat;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.58));
+}
+
+.slot-lever::before,
+.slot-lever::after {
+  display: none;
+}
+
+.slot-progress {
+  top: 1071px;
+}

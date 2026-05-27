@@ -1,0 +1,620 @@
+.battle-layer,
+.battle-layer *,
+.battle-layer *::before,
+.battle-layer *::after {
+  box-sizing: border-box;
+}
+
+.battle-layer {
+  --scene-width: 668px;
+  --scene-height: 1448px;
+
+  position: absolute;
+  inset: 0;
+  width: var(--scene-width);
+  height: var(--scene-height);
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+  color: #eaf8ff;
+}
+
+.arena-background {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 668px;
+  height: 900px;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 49%, rgba(183, 239, 255, 0.34) 0 16%, rgba(80, 149, 177, 0.22) 29%, transparent 45%),
+    radial-gradient(ellipse at 50% 56%, rgba(228, 252, 255, 0.88) 0 7%, rgba(151, 213, 231, 0.66) 19%, rgba(52, 100, 132, 0.4) 37%, transparent 56%),
+    radial-gradient(ellipse at 25% 42%, rgba(255, 124, 49, 0.52) 0 2.4%, rgba(255, 124, 49, 0.13) 6%, transparent 12%),
+    radial-gradient(ellipse at 78% 42%, rgba(255, 124, 49, 0.48) 0 2.2%, rgba(255, 124, 49, 0.12) 6%, transparent 12%),
+    linear-gradient(90deg, rgba(4, 12, 19, 0.95), transparent 22%, transparent 78%, rgba(4, 12, 19, 0.95)),
+    linear-gradient(180deg, #071627 0%, #0d2637 25%, #18394d 52%, #102634 73%, #07141e 100%);
+}
+
+.arena-background::before {
+  content: "";
+  position: absolute;
+  left: -38px;
+  top: 0;
+  width: 744px;
+  height: 385px;
+  background:
+    conic-gradient(from 155deg at 7% 64%, transparent 0 14deg, rgba(8, 27, 28, 0.95) 14deg 31deg, transparent 31deg 360deg),
+    conic-gradient(from 157deg at 15% 49%, transparent 0 16deg, rgba(6, 31, 34, 0.92) 16deg 34deg, transparent 34deg 360deg),
+    conic-gradient(from 158deg at 28% 40%, transparent 0 18deg, rgba(10, 40, 42, 0.86) 18deg 36deg, transparent 36deg 360deg),
+    conic-gradient(from 201deg at 74% 41%, transparent 0 324deg, rgba(7, 31, 35, 0.88) 324deg 343deg, transparent 343deg 360deg),
+    conic-gradient(from 203deg at 86% 50%, transparent 0 323deg, rgba(8, 29, 31, 0.93) 323deg 342deg, transparent 342deg 360deg),
+    conic-gradient(from 205deg at 95% 65%, transparent 0 324deg, rgba(4, 21, 24, 0.98) 324deg 344deg, transparent 344deg 360deg),
+    linear-gradient(180deg, rgba(4, 15, 22, 0.78), rgba(6, 18, 28, 0));
+  opacity: 0.96;
+}
+
+.arena-background::after {
+  content: "";
+  position: absolute;
+  left: 42px;
+  top: 294px;
+  width: 584px;
+  height: 444px;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 50% 43%, rgba(255, 255, 255, 0.5) 0 2px, transparent 3px 100%),
+    repeating-radial-gradient(ellipse at 50% 45%, rgba(214, 248, 255, 0.28) 0 2px, transparent 2px 34px),
+    linear-gradient(110deg, transparent 0 39%, rgba(155, 235, 255, 0.4) 40%, transparent 43% 61%, rgba(170, 238, 255, 0.3) 62%, transparent 64%),
+    radial-gradient(ellipse at center, rgba(206, 250, 255, 0.36), rgba(81, 151, 180, 0.15) 55%, transparent 72%);
+  border: 2px solid rgba(185, 237, 255, 0.22);
+  box-shadow: inset 0 0 42px rgba(195, 247, 255, 0.35), 0 28px 60px rgba(0, 6, 14, 0.38);
+  transform: rotate(-2deg);
+}
+
+.arena-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background:
+    radial-gradient(ellipse at 50% 39%, transparent 0 42%, rgba(2, 7, 12, 0.36) 73%, rgba(0, 0, 0, 0.78) 100%),
+    linear-gradient(180deg, rgba(3, 12, 24, 0.18) 0, transparent 28%, transparent 53%, rgba(2, 7, 12, 0.82) 77%, rgba(2, 5, 10, 0.98) 100%);
+  mix-blend-mode: multiply;
+}
+
+.snow-particles {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 668px;
+  height: 875px;
+  z-index: 24;
+  opacity: 0.74;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.92) 0 1px, transparent 1.7px),
+    radial-gradient(circle, rgba(185, 231, 255, 0.76) 0 1.3px, transparent 2px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.52) 0 0.8px, transparent 1.5px);
+  background-position: 18px 12px, 71px 42px, 133px 10px;
+  background-size: 86px 118px, 132px 152px, 58px 72px;
+  animation: snow-drift 12s linear infinite;
+}
+
+.danger-ring {
+  position: absolute;
+  left: 145px;
+  top: 400px;
+  width: 385px;
+  height: 160px;
+  z-index: 3;
+  border: 2px solid rgba(255, 70, 70, 0.75);
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at center, transparent 53%, rgba(255, 47, 47, 0.14) 57%, transparent 68%),
+    radial-gradient(ellipse at center, rgba(255, 28, 28, 0.08), transparent 62%);
+  box-shadow:
+    0 0 18px rgba(255, 60, 60, 0.8),
+    inset 0 0 16px rgba(255, 40, 40, 0.42);
+  transform: rotate(-2deg);
+  animation: danger-pulse 1.55s ease-in-out infinite;
+}
+
+.boss {
+  position: absolute;
+  left: 154px;
+  top: 154px;
+  width: 360px;
+  height: 450px;
+  z-index: 6;
+  filter: drop-shadow(0 30px 28px rgba(0, 4, 10, 0.64));
+}
+
+.boss::before {
+  content: "";
+  position: absolute;
+  left: 52px;
+  top: 24px;
+  width: 254px;
+  height: 330px;
+  border-radius: 48% 52% 45% 45% / 32% 34% 62% 64%;
+  background:
+    radial-gradient(circle at 41% 21%, #bff5ff 0 4px, transparent 5px),
+    radial-gradient(circle at 59% 21%, #bff5ff 0 4px, transparent 5px),
+    radial-gradient(ellipse at 50% 29%, #17131a 0 10px, #703642 11px 19px, transparent 20px),
+    radial-gradient(ellipse at 33% 15%, #dff8ff 0 10%, transparent 11%),
+    radial-gradient(ellipse at 67% 15%, #dff8ff 0 10%, transparent 11%),
+    radial-gradient(ellipse at 50% 42%, #f7fbfb 0 26%, #d6edf2 38%, #8eb7c2 64%, #5e8798 100%);
+  border: 2px solid rgba(200, 248, 255, 0.48);
+  box-shadow:
+    inset 0 18px 28px rgba(255, 255, 255, 0.42),
+    inset 0 -28px 38px rgba(34, 80, 104, 0.45),
+    0 0 38px rgba(100, 205, 255, 0.32);
+  clip-path: polygon(50% 0, 62% 12%, 76% 9%, 83% 26%, 98% 37%, 88% 57%, 93% 76%, 75% 89%, 62% 100%, 50% 92%, 38% 100%, 25% 89%, 7% 76%, 12% 57%, 2% 37%, 17% 26%, 24% 9%, 38% 12%);
+}
+
+.boss::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 78px;
+  width: 360px;
+  height: 318px;
+  border-radius: 46%;
+  background:
+    radial-gradient(ellipse at 9% 61%, #ddecf0 0 10%, #8aadb9 14%, transparent 16%),
+    radial-gradient(ellipse at 91% 61%, #ddecf0 0 10%, #8aadb9 14%, transparent 16%),
+    linear-gradient(145deg, transparent 0 23%, rgba(92, 207, 255, 0.82) 24% 30%, transparent 31% 100%),
+    linear-gradient(214deg, transparent 0 23%, rgba(99, 211, 255, 0.78) 24% 30%, transparent 31% 100%),
+    radial-gradient(ellipse at 31% 76%, #f3fbfc 0 9%, #819faa 16%, transparent 19%),
+    radial-gradient(ellipse at 69% 76%, #f3fbfc 0 9%, #819faa 16%, transparent 19%);
+  opacity: 0.98;
+}
+
+.enemy {
+  position: absolute;
+  width: 72px;
+  height: 94px;
+  z-index: 8;
+  filter: drop-shadow(0 14px 12px rgba(0, 4, 8, 0.58));
+}
+
+.enemy::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 10px;
+  width: 44px;
+  height: 70px;
+  border-radius: 40% 40% 32% 32%;
+  background:
+    radial-gradient(circle at 50% 9%, #222e35 0 9px, transparent 10px),
+    linear-gradient(72deg, transparent 0 20%, #737d7d 21% 25%, transparent 26% 100%),
+    linear-gradient(288deg, transparent 0 20%, #6e797b 21% 25%, transparent 26% 100%),
+    radial-gradient(ellipse at 50% 50%, #23313a 0 32%, #101820 59%, #070b11 100%);
+  border: 1px solid rgba(151, 185, 196, 0.34);
+}
+
+.enemy::after {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 69px;
+  width: 30px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(0, 5, 10, 0.42);
+  filter: blur(3px);
+}
+
+.enemy--1 {
+  left: 112px;
+  top: 365px;
+  transform: scale(0.9) rotate(-8deg);
+}
+
+.enemy--2 {
+  left: 72px;
+  top: 496px;
+  transform: scale(0.95) rotate(7deg);
+}
+
+.enemy--3 {
+  left: 494px;
+  top: 366px;
+  transform: scale(0.92) rotate(8deg);
+}
+
+.enemy--4 {
+  left: 532px;
+  top: 502px;
+  transform: scale(0.96) rotate(-7deg);
+}
+
+.enemy--5 {
+  left: 204px;
+  top: 590px;
+  transform: scale(1.02) rotate(5deg);
+}
+
+.enemy--6 {
+  left: 388px;
+  top: 590px;
+  transform: scale(1.02) rotate(-5deg);
+}
+
+.enemy--7 {
+  left: 302px;
+  top: 334px;
+  transform: scale(0.82);
+  z-index: 5;
+}
+
+.player {
+  position: absolute;
+  width: 118px;
+  height: 170px;
+  z-index: 12;
+  filter: drop-shadow(0 18px 13px rgba(0, 5, 11, 0.64));
+}
+
+.player::before {
+  content: "";
+  position: absolute;
+  left: 22px;
+  top: 8px;
+  width: 74px;
+  height: 132px;
+  border-radius: 46% 46% 28% 28% / 26% 26% 60% 60%;
+  background:
+    radial-gradient(circle at 50% 10%, #eef6f5 0 12px, transparent 13px),
+    linear-gradient(90deg, transparent 0 20%, rgba(218, 238, 242, 0.72) 21% 27%, transparent 28% 72%, rgba(218, 238, 242, 0.72) 73% 79%, transparent 80%),
+    radial-gradient(ellipse at 50% 44%, #3c5367 0 31%, #172334 62%, #0b1019 100%);
+  border: 1px solid rgba(184, 229, 236, 0.24);
+}
+
+.player::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 130px;
+  width: 82px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(0, 4, 10, 0.45);
+  filter: blur(4px);
+}
+
+.player--tank {
+  left: 102px;
+  top: 695px;
+}
+
+.player--tank::before {
+  background:
+    radial-gradient(circle at 50% 10%, #c9dde4 0 12px, transparent 13px),
+    linear-gradient(75deg, transparent 0 15%, #899cab 16% 25%, transparent 26% 100%),
+    linear-gradient(90deg, transparent 0 17%, rgba(221, 234, 236, 0.72) 18% 29%, transparent 30% 72%, rgba(221, 234, 236, 0.72) 73% 82%, transparent 83%),
+    radial-gradient(ellipse at 50% 44%, #4c6374 0 32%, #1b2838 62%, #0c121d 100%);
+}
+
+.player--mage {
+  left: 275px;
+  top: 668px;
+  z-index: 13;
+}
+
+.player--mage::before {
+  background:
+    radial-gradient(circle at 50% 8%, #f5fbff 0 15px, transparent 16px),
+    radial-gradient(ellipse at 50% 22%, rgba(158, 232, 255, 0.86) 0 16%, transparent 17%),
+    linear-gradient(90deg, transparent 0 20%, rgba(255, 255, 255, 0.78) 21% 30%, transparent 31% 70%, rgba(255, 255, 255, 0.78) 71% 80%, transparent 81%),
+    radial-gradient(ellipse at 50% 47%, #315582 0 31%, #142540 62%, #0a1322 100%);
+  box-shadow: 0 0 24px rgba(115, 217, 255, 0.28);
+}
+
+.player--hunter {
+  left: 448px;
+  top: 695px;
+}
+
+.player--hunter::before {
+  background:
+    radial-gradient(circle at 50% 10%, #e9efe8 0 12px, transparent 13px),
+    linear-gradient(291deg, transparent 0 15%, #bcc9b4 16% 25%, transparent 26% 100%),
+    linear-gradient(90deg, transparent 0 18%, rgba(214, 230, 210, 0.72) 19% 29%, transparent 30% 72%, rgba(214, 230, 210, 0.72) 73% 82%, transparent 83%),
+    radial-gradient(ellipse at 50% 44%, #3f654f 0 31%, #182d22 62%, #0b1511 100%);
+}
+
+.unit-bar {
+  position: absolute;
+  left: 50%;
+  top: -21px;
+  display: flex;
+  align-items: center;
+  width: 92px;
+  height: 18px;
+  padding: 2px 4px 2px 18px;
+  border: 1px solid rgba(0, 0, 0, 0.65);
+  border-radius: 9px;
+  background: linear-gradient(180deg, rgba(25, 36, 44, 0.96), rgba(6, 11, 16, 0.96));
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 8px rgba(0, 0, 0, 0.5);
+  transform: translateX(-50%);
+}
+
+.enemy .unit-bar {
+  top: -12px;
+  width: 58px;
+  height: 9px;
+  padding: 1px;
+  border-radius: 5px;
+}
+
+.unit-class {
+  position: absolute;
+  left: -3px;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgba(168, 229, 255, 0.58);
+  background:
+    radial-gradient(circle at 50% 44%, rgba(120, 222, 255, 0.92) 0 30%, rgba(21, 78, 115, 0.95) 31% 64%, rgba(3, 12, 22, 0.98) 65%),
+    #0d2434;
+  box-shadow: inset 0 0 5px rgba(255, 255, 255, 0.34), 0 0 8px rgba(88, 196, 255, 0.3);
+  clip-path: polygon(50% 0, 92% 25%, 92% 75%, 50% 100%, 8% 75%, 8% 25%);
+  transform: translateY(-50%);
+}
+
+.enemy .unit-class {
+  display: none;
+}
+
+.unit-hp {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #101820;
+  box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.74);
+}
+
+.enemy .unit-hp {
+  height: 5px;
+}
+
+.unit-hp-fill {
+  display: block;
+  width: 78%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #58d842, #b6ff64);
+  box-shadow: 0 0 8px rgba(88, 216, 66, 0.54);
+}
+
+.enemy .unit-hp-fill {
+  width: 62%;
+  background: linear-gradient(90deg, #8f151f, #f04436);
+  box-shadow: 0 0 6px rgba(255, 50, 50, 0.56);
+}
+
+.player--tank .unit-class {
+  background:
+    radial-gradient(circle at 50% 45%, #dce8ef 0 24%, #566d83 25% 61%, #101822 62%),
+    #132030;
+}
+
+.player--mage .unit-class {
+  background:
+    radial-gradient(circle at 50% 45%, #c7f7ff 0 24%, #2064a8 25% 61%, #071c32 62%),
+    #10243e;
+}
+
+.player--hunter .unit-class {
+  background:
+    radial-gradient(circle at 50% 45%, #d8ff9a 0 24%, #2d7f4f 25% 61%, #071810 62%),
+    #102519;
+}
+
+.muzzle-flash {
+  --flash-rotation: rotate(0deg);
+
+  position: absolute;
+  width: 46px;
+  height: 28px;
+  z-index: 16;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 24% 50%, #fff8b0 0 13%, #ffd548 14% 31%, rgba(255, 120, 22, 0.65) 32% 55%, transparent 56%),
+    conic-gradient(from 90deg at 18% 50%, transparent 0 18deg, rgba(255, 221, 67, 0.92) 19deg 45deg, transparent 46deg 360deg);
+  filter: blur(0.2px) drop-shadow(0 0 10px rgba(255, 196, 49, 0.9));
+  opacity: 0.9;
+  transform: var(--flash-rotation) scale(1);
+  animation: muzzle-pulse 0.58s steps(2, end) infinite;
+}
+
+.player--tank .muzzle-flash {
+  left: 76px;
+  top: 64px;
+  --flash-rotation: rotate(-14deg);
+}
+
+.player--hunter .muzzle-flash {
+  left: -2px;
+  top: 64px;
+  --flash-rotation: rotate(194deg);
+}
+
+.player--mage .muzzle-flash {
+  left: 37px;
+  top: 37px;
+  width: 42px;
+  height: 42px;
+  background:
+    radial-gradient(circle, #f4feff 0 17%, #7be5ff 18% 42%, rgba(72, 150, 255, 0.42) 43% 65%, transparent 66%),
+    conic-gradient(from 0deg, transparent 0 12deg, rgba(150, 239, 255, 0.72) 13deg 36deg, transparent 37deg 82deg, rgba(117, 211, 255, 0.62) 83deg 116deg, transparent 117deg 360deg);
+  filter: drop-shadow(0 0 12px rgba(114, 218, 255, 0.86));
+}
+
+@keyframes danger-pulse {
+  0%,
+  100% {
+    opacity: 0.78;
+    box-shadow:
+      0 0 18px rgba(255, 60, 60, 0.8),
+      inset 0 0 16px rgba(255, 40, 40, 0.42);
+  }
+
+  50% {
+    opacity: 1;
+    box-shadow:
+      0 0 28px rgba(255, 60, 60, 0.95),
+      inset 0 0 24px rgba(255, 40, 40, 0.58);
+  }
+}
+
+@keyframes muzzle-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: var(--flash-rotation) scale(0.78);
+  }
+
+  50% {
+    opacity: 1;
+    transform: var(--flash-rotation) scale(1);
+  }
+}
+
+@keyframes snow-drift {
+  from {
+    background-position: 18px 12px, 71px 42px, 133px 10px;
+  }
+
+  to {
+    background-position: 18px 130px, 71px 194px, 133px 82px;
+  }
+}
+
+/* Bitmap asset pass: production art replaces CSS placeholders. */
+.arena-background {
+  width: 668px;
+  height: 1448px;
+  background:
+    linear-gradient(180deg, rgba(2, 7, 14, 0.1), rgba(2, 7, 14, 0.28) 72%, rgba(2, 5, 10, 0.8)),
+    url("../assets/bg/ice-arena.webp") center top / cover no-repeat;
+}
+
+.arena-background::before,
+.arena-background::after {
+  display: none;
+}
+
+.snow-particles {
+  width: 668px;
+  height: 1448px;
+  opacity: 0.72;
+  background: url("../assets/ui/snow-particles.png") center top / cover no-repeat;
+  animation: none;
+}
+
+.battle-layer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 250px;
+  width: 668px;
+  height: 620px;
+  z-index: 7;
+  background: url("../assets/characters/enemy-pack.png") center top / contain no-repeat;
+  filter: drop-shadow(0 14px 12px rgba(0, 4, 8, 0.58));
+  pointer-events: none;
+}
+
+.boss {
+  left: 124px;
+  top: 130px;
+  width: 420px;
+  height: 540px;
+  z-index: 10;
+  background: url("../assets/characters/ice-brutal-boss.png") center / contain no-repeat;
+  filter:
+    drop-shadow(0 30px 28px rgba(0, 4, 10, 0.72))
+    drop-shadow(0 0 18px rgba(75, 190, 255, 0.26));
+}
+
+.boss::before,
+.boss::after,
+.enemy::before,
+.enemy::after,
+.player::before {
+  display: none;
+}
+
+.enemy {
+  z-index: 11;
+}
+
+.enemy .unit-bar {
+  top: -8px;
+}
+
+.player {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.player::after {
+  left: 24px;
+  top: 148px;
+  width: 94px;
+  height: 25px;
+}
+
+.player--tank {
+  left: 88px;
+  top: 668px;
+  width: 150px;
+  height: 190px;
+  background-image: url("../assets/characters/player-tank-back.png");
+}
+
+.player--mage {
+  left: 267px;
+  top: 656px;
+  width: 135px;
+  height: 185px;
+  background-image: url("../assets/characters/player-ice-back.png");
+}
+
+.player--hunter {
+  left: 430px;
+  top: 668px;
+  width: 150px;
+  height: 190px;
+  background-image: url("../assets/characters/player-hunter-back.png");
+}
+
+.player .muzzle-flash {
+  display: none;
+}
+
+.player--tank .unit-class {
+  background: url("../assets/icons/class-tank.png") center / contain no-repeat;
+  border: 0;
+  clip-path: none;
+  box-shadow: none;
+}
+
+.player--mage .unit-class {
+  background: url("../assets/icons/class-ice.png") center / contain no-repeat;
+  border: 0;
+  clip-path: none;
+  box-shadow: none;
+}
+
+.player--hunter .unit-class {
+  background: url("../assets/icons/class-hunter.png") center / contain no-repeat;
+  border: 0;
+  clip-path: none;
+  box-shadow: none;
+}
