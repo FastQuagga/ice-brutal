@@ -15,10 +15,27 @@ function setHpBar(unitEl, hp) {
   if (fill) fill.style.width = `${Math.max(0, hp)}%`;
 }
 
+function bossHpPercent() {
+  return Math.max(0, (state.bossHp / state.bossHpMax) * 100);
+}
+
 function setBossHpVisual() {
   const fill = document.querySelector(".boss-health-fill");
-  if (fill) fill.style.width = `${Math.max(0, state.bossHp)}%`;
+  if (fill) fill.style.width = `${bossHpPercent()}%`;
 }
+
+export function getBossMaxHp() { return state.bossHpMax; }
+
+export function setBossMaxHp(value) {
+  const next = Math.max(1, Math.floor(value));
+  state.bossHpMax = next;
+  state.bossHp = next;
+  state.gameOver = false;
+  setBossHpVisual();
+  emit("battle:boss-damage", { amount: 0, source: null });
+}
+
+export function getBossHpPercent() { return bossHpPercent(); }
 
 function flash(el, cls = "is-hit", duration = 320) {
   el.classList.remove(cls);

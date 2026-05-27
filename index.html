@@ -169,6 +169,32 @@
           </article>
         </section>
 
+        <div class="settings-overlay" hidden>
+          <div class="settings-card">
+            <div class="settings-title">НАСТРОЙКИ</div>
+
+            <label class="settings-row">
+              <span class="settings-label">Прирост маны в секунду</span>
+              <input type="range" class="settings-input" id="setting-regen" min="1" max="20" step="1">
+              <span class="settings-value" id="setting-regen-value">5</span>
+            </label>
+
+            <label class="settings-row">
+              <span class="settings-label">Стоимость одной крутки</span>
+              <input type="range" class="settings-input" id="setting-cost" min="1" max="50" step="1">
+              <span class="settings-value" id="setting-cost-value">10</span>
+            </label>
+
+            <label class="settings-row">
+              <span class="settings-label">HP босса</span>
+              <input type="range" class="settings-input" id="setting-hp" min="50" max="500" step="10">
+              <span class="settings-value" id="setting-hp-value">100</span>
+            </label>
+
+            <button class="settings-close" type="button">ЗАКРЫТЬ</button>
+          </div>
+        </div>
+
         <div class="victory-overlay" hidden>
           <div class="victory-card">
             <div class="victory-title">YOU WON</div>

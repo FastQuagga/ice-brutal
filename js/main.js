@@ -2,6 +2,7 @@ import { initHud } from "./hud.js";
 import { initSlot } from "./slot.js";
 import { initBattle } from "./battle.js";
 import { initCards } from "./cards.js";
+import { initSettings } from "./settings.js";
 import { on } from "./bus.js";
 
 function fitScreen() {
@@ -30,6 +31,7 @@ function init() {
   initBattle();
   initSlot();
   initCards();
+  initSettings();
   initVictoryOverlay();
   fitScreen();
   window.addEventListener("resize", fitScreen);

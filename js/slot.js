@@ -5,8 +5,20 @@ const SYMBOLS = ["bullets", "ice", "gem", "shield", "fire", "medkit"];
 const ROW_HEIGHT = 52;
 const VISIBLE_ROWS = 3;
 const FILLER_ROWS = 14;
-const SPIN_COST = 10;
-const REGEN_PER_TICK = 5;
+let SPIN_COST = 10;
+let REGEN_PER_TICK = 5;
+
+export function getSpinCost() { return SPIN_COST; }
+export function getManaRegen() { return REGEN_PER_TICK; }
+
+export function setSpinCost(value) {
+  SPIN_COST = Math.max(1, Math.floor(value));
+  if (els.lever) updateLeverState();
+}
+
+export function setManaRegen(value) {
+  REGEN_PER_TICK = Math.max(1, Math.floor(value));
+}
 
 const els = {};
 let isSpinning = false;
